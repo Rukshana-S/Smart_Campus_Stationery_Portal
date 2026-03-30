@@ -1,0 +1,57 @@
+.navbar {
+    background-color: var(--primary);
+    padding: 16px 32px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.navbar a {
+    color: rgba(255, 255, 255, 0.9);
+    margin-left: 24px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.navbar a:hover {
+    color: white;
+    text-decoration: none;
+    opacity: 1;
+}
+
+.navbar .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+.balance-pill {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #ffd700;
+    /* Gold color */
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    margin-right: 16px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar .nav-links a {
+    margin-left: 0;
+}

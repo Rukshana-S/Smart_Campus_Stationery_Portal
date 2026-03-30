@@ -1,0 +1,15 @@
+:root {
+    --primary: #1e3a8a;
+    /* Deep Blue */
+    --secondary: #14b8a6;
+    /* Teal */
+    --accent: #f59e0b;
+    /* Amber */
+    --bg: #f9fafb;
+    /* Light background */
+    --text: #111827;
+    /* Dark text */
+    --border: #e5e7eb;
+    --success: #22c55e;
+    --error: #ef4444;
+}
