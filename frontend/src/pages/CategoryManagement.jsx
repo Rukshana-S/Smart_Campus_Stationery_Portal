@@ -7,10 +7,6 @@ const CategoryManagement = () => {
     const [editingCategory, setEditingCategory] = useState(null);
     const [formData, setFormData] = useState({ name: '', description: '' });
 
-    useEffect(() => {
-        fetchCategories();
-    }, []);
-
     const fetchCategories = async () => {
         try {
             const { data } = await api.get('/categories');
@@ -19,6 +15,13 @@ const CategoryManagement = () => {
             console.error('Error fetching categories:', error);
         }
     };
+
+    useEffect(() => {
+        const loadCategories = async () => {
+            await fetchCategories();
+        };
+        loadCategories();
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -120,10 +123,10 @@ const CategoryManagement = () => {
                     </thead>
                     <tbody>
                         {categories.map((category) => (
-                            <tr key={category._id}>
+                            <tr key={category._id || category.id}>
                                 <td style={{ fontWeight: 500 }}>{category.name}</td>
                                 <td>{category.description || '-'}</td>
-                                <td>{new Date(category.createdAt).toLocaleDateString()}</td>
+                                <td>{category.createdAt ? new Date(category.createdAt).toLocaleDateString() : '-'}</td>
                                 <td>
                                     <button
                                         className="btn btn-sm btn-info"
@@ -134,7 +137,7 @@ const CategoryManagement = () => {
                                     </button>
                                     <button
                                         className="btn btn-sm btn-danger"
-                                        onClick={() => handleDelete(category._id)}
+                                        onClick={() => handleDelete(category._id || category.id)}
                                     >
                                         Delete
                                     </button>

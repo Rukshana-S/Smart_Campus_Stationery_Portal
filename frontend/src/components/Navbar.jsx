@@ -54,6 +54,14 @@ const Navbar = () => {
                         >
                             Logout
                         </button>
+                        {user.role === 'student' && (
+                            <Link
+                                to="/profile"
+                                style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.4)', color: 'white', padding: '4px 10px', borderRadius: '4px', fontWeight: 600 }}
+                            >
+                                👤 {(user.name || 'Profile')[0].toUpperCase()}
+                            </Link>
+                        )}
                     </>
                 ) : (
                     <>

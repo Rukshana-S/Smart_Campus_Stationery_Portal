@@ -73,6 +73,9 @@ const Login = () => {
                     <p style={{ marginTop: '16px', textAlign: 'center' }}>
                         New Customer? <Link to="/register">Register</Link>
                     </p>
+                    <p style={{ marginTop: '8px', textAlign: 'center' }}>
+                        <Link to="/forgot-password" style={{ fontSize: '0.9rem', color: '#3b82f6' }}>Forgot Password?</Link>
+                    </p>
                     <p style={{ marginTop: '24px', textAlign: 'center', fontSize: '12px', color: '#6b7280', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                         <span style={{ fontSize: '14px' }}>🔒</span> Secure campus portal
                     </p>

@@ -17,7 +17,7 @@ api.interceptors.request.use(
                     config.headers.Authorization = `Bearer ${parsed.token}`;
                 }
             }
-        } catch (e) {
+        } catch {
             localStorage.removeItem('userInfo');
         }
         return config;

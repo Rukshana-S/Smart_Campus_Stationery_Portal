@@ -89,6 +89,7 @@
 .stock-badge.low-stock {
     background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
     box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.4);
+    color: #ffd700;
 }
 
 .stock-badge.out-of-stock {

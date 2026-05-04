@@ -16,7 +16,10 @@ const ManageUsers = () => {
     };
 
     useEffect(() => {
-        fetchUsers();
+        const loadUsers = async () => {
+            await fetchUsers();
+        };
+        loadUsers();
     }, []);
 
     let filteredUsers = users.filter(user => 

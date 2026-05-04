@@ -28,8 +28,11 @@ const Inventory = () => {
     };
 
     useEffect(() => {
-        fetchProducts();
-        fetchCategories();
+        const loadInventory = async () => {
+            await fetchProducts();
+            await fetchCategories();
+        };
+        loadInventory();
     }, []);
 
     const handleSubmit = async (e) => {
@@ -71,7 +74,7 @@ const Inventory = () => {
 
     const getStockLabel = (qty) => {
         if (qty <= 0)  return { label: 'Out of Stock', color: '#ef4444' };
-        if (qty <= 10) return { label: 'Low Stock',   color: '#f59e0b' };
+        if (qty <= 10) return { label: 'Low Stock',   color: '#ffd700' };
         return             { label: 'In Stock',    color: '#10b981' };
     };
 

@@ -26,7 +26,7 @@ const AmenityDashboard = () => {
         };
 
         if (user) fetchDashboardData();
-    }, [user?.role, user?.id]);
+    }, [user]);
 
     if (!user || loading) {
         return <div className="container" style={{ marginTop: '30px' }}>Loading Dashboard...</div>;

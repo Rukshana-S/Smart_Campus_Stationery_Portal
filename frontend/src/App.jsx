@@ -20,6 +20,9 @@ import ManageUsers from './pages/ManageUsers';
 import WalletHistory from './pages/WalletHistory';
 import CategoryManagement from './pages/CategoryManagement';
 import FailedAttempts from './pages/FailedAttempts';
+import Profile from './pages/Profile';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 import RoleBasedRedirect from './components/RoleBasedRedirect';
 
@@ -36,6 +39,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* Root Redirect - Handles all roles */}
             <Route path="/" element={<RoleBasedRedirect />} />
@@ -62,6 +67,11 @@ function App() {
               <Route path="/admin/amenity-dashboard" element={<AmenityDashboard />} />
               <Route path="/admin/balance" element={<ManageBalance />} />
               <Route path="/admin/users" element={<ManageUsers />} />
+            </Route>
+
+            {/* Student Profile Route */}
+            <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+              <Route path="/profile" element={<Profile />} />
             </Route>
           </Routes>
         </Router>

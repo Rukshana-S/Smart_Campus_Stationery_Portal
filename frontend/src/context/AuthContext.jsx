@@ -1,31 +1,26 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState } from 'react';
 import api from '../services/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
+    const [user, setUser] = useState(() => {
         try {
             const userInfo = localStorage.getItem('userInfo');
-            if (userInfo) {
-                const parsed = JSON.parse(userInfo);
-                // Validate: PostgreSQL IDs are numbers, MongoDB IDs are 24-char hex strings
-                // If _id looks like a MongoDB ObjectId, clear it — it's a stale token
-                if (parsed._id && typeof parsed._id === 'string' && parsed._id.length === 24) {
-                    console.log('Clearing stale MongoDB token');
-                    localStorage.removeItem('userInfo');
-                } else {
-                    setUser(parsed);
-                }
+            if (!userInfo) return null;
+            const parsed = JSON.parse(userInfo);
+            if (parsed._id && typeof parsed._id === 'string' && parsed._id.length === 24) {
+                console.log('Clearing stale MongoDB token');
+                localStorage.removeItem('userInfo');
+                return null;
             }
-        } catch (e) {
+            return parsed;
+        } catch {
             localStorage.removeItem('userInfo');
+            return null;
         }
-        setLoading(false);
-    }, []);
+    });
+    const loading = false;
 
     const login = async (email, password) => {
         try {

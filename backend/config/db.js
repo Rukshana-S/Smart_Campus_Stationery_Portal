@@ -9,7 +9,13 @@ const pool = new Pool({
 });
 
 pool.connect()
-    .then(() => console.log('PostgreSQL Connected'))
+    .then(async () => {
+        console.log('PostgreSQL Connected');
+        await pool.query(`
+            ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token TEXT;
+            ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_token_expiry TIMESTAMP;
+        `);
+    })
     .catch(err => {
         console.error('PostgreSQL Connection Error:', err.message);
         process.exit(1);

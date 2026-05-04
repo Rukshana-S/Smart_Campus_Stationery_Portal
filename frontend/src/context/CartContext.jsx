@@ -3,14 +3,15 @@ import { createContext, useState, useEffect } from 'react';
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-    const [cartItems, setCartItems] = useState([]);
-
-    useEffect(() => {
-        const cart = localStorage.getItem('cartItems');
-        if (cart) {
-            setCartItems(JSON.parse(cart));
+    const [cartItems, setCartItems] = useState(() => {
+        try {
+            const cart = localStorage.getItem('cartItems');
+            return cart ? JSON.parse(cart) : [];
+        } catch {
+            localStorage.removeItem('cartItems');
+            return [];
         }
-    }, []);
+    });
 
     useEffect(() => {
         localStorage.setItem('cartItems', JSON.stringify(cartItems));
